@@ -26,7 +26,10 @@ Skills live in `~/.agents/skills` for personal use, or in `.agents/skills` at th
 ```bash
 git clone https://github.com/mardab96/codex-sol-marketing-skills.git
 mkdir -p ~/.agents/skills
-cp -r codex-sol-marketing-skills/*/ ~/.agents/skills/
+cd codex-sol-marketing-skills
+cp -r ad-budget-leak-finder budget-reallocation-planner channel-revenue-reality-check \
+  goal-to-campaign-brief idea-to-content-week monthly-marketing-report-builder \
+  parallel-marketing-sweep tracking-signal-health-check ~/.agents/skills/
 ```
 
 Open Codex. Describe the job in normal language and Codex selects the matching skill. `AGENTS.md` in this repo carries the durable guidance for how the pack behaves.
