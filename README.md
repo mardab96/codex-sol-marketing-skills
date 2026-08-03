@@ -29,7 +29,9 @@ mkdir -p ~/.agents/skills
 cd codex-sol-marketing-skills
 cp -r ad-budget-leak-finder budget-reallocation-planner channel-revenue-reality-check \
   goal-to-campaign-brief idea-to-content-week monthly-marketing-report-builder \
-  parallel-marketing-sweep tracking-signal-health-check ~/.agents/skills/
+  parallel-marketing-sweep tracking-signal-health-check references ~/.agents/skills/
+# Installs 9 folders: the 7 skills, the parallel-marketing-sweep orchestrator,
+# and the shared references/ folder the skills read.
 ```
 
 Open Codex. Describe the job in normal language and Codex selects the matching skill. `AGENTS.md` in this repo carries the durable guidance for how the pack behaves.
