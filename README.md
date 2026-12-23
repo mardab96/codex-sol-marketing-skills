@@ -1,5 +1,7 @@
 # 7 Marketing Skills for GPT-5.6 Sol
 
+Full guide: [7 Marketing Skills for GPT-5.6 Sol](https://adlume.co/blog/marketing-skills-gpt-56-sol/) on the AdLume blog.
+
 GPT-5.6 Sol shipped with a skills system and agents that run in parallel. This is a pack of marketing skills built for it, plus one orchestrator that runs them together.
 
 Seven skills for the work that eats a marketing week: content, tracking, attribution, reporting, ad waste, campaign briefs and budget. An eighth skill fans them out as parallel subagents on Sol and merges the results into one ranked readout.
