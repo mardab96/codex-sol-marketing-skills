@@ -38,6 +38,10 @@ Do not use this skill for broad analytics strategy. Use it when concrete trackin
 - If platform counts and backend disagree, trust the backend for business truth and the platform for delivery mechanics.
 - Do not recommend editing live tags or containers without an explicit approval step.
 - Mark any impact estimate without evidence as a hypothesis.
+- Count-gap bands, on matured days only: platform vs backend difference under 10% is normal, 10% to 25% is investigate, over 25% means the signal is untrusted until explained [heuristic]. This is the one home for these bands. Other skills in this pack cite it.
+- Leave out the last 7 days, or the conversion delay if longer, from every comparison [heuristic].
+- Bands need a base: with fewer than 100 backend conversions in the window, report absolute counts and say the percent is unstable [heuristic].
+- Even inside the band, platform above backend points to a duplicate. Check before scaling.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Conversions doubled after we changed the cookie banner. Here is the GTM export and the GA4 events. Real or broken?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: check for double-firing and consent changes, compare counts across sources, and stop at an approval-ready verdict on whether the lift is real.
+Input: matured week. Backend 150 purchases. GA4 141. Google Ads 118. Meta 162. Backend base 150 clears the 100 floor.
+
+| Finding | Evidence | Signal risk | Recommended check or fix | Confidence |
+|---|---|---|---|---|
+| GA4 -6.0% | 141 vs 150 | normal band | none | medium |
+| Google Ads -21.3% | 118 vs 150 | investigate band, bidding may learn from undercounts | check conversion actions, consent, click ID capture | medium |
+| Meta +8.0% | 162 vs 150 | inside band, but above backend | check event_id match between browser and server | low |
+
+Decision: fix first on Google Ads before scaling its budget. Approval needed: yes for any tag or conversion action change. Missing data: consent rate by region.
 
 ## Guardrails
 

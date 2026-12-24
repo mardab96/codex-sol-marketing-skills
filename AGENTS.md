@@ -1,6 +1,6 @@
-# AGENTS.md - Marketing skills for GPT-5.6 Sol
+# AGENTS.md - Marketing skills for Codex
 
-This repo is a pack of marketing skills for Codex on GPT-5.6 Sol. Each skill is a self-contained `SKILL.md` under its own folder, following the Agent Skills standard.
+This repo is a pack of marketing skills for Codex. Each skill is a self-contained `SKILL.md` under its own folder, following the Agent Skills standard.
 
 ## How these skills behave
 
@@ -10,9 +10,9 @@ This repo is a pack of marketing skills for Codex on GPT-5.6 Sol. Each skill is 
 
 ## Using the pack
 
-- Ask in normal language and hand over the relevant input; Codex selects the matching skill.
-- For a full pass across everything at once, use `parallel-marketing-sweep`. On Sol's ultra effort it dispatches the matched skills as parallel subagents and returns one reconciled, ranked readout.
-- Run a single skill directly when you only need one job done; the sweep is for coordinating several at once.
+- Ask in normal language and hand over the relevant input; Codex can select the matching skill.
+- For a full pass across everything at once, use `parallel-marketing-sweep`. It requests independent subagents for the matched skills and returns one reconciled, ranked readout when the available Codex client supports that workflow.
+- Run a single skill directly when you only need one job done; the sweep is for coordinating several independent checks.
 
 ## What not to do
 

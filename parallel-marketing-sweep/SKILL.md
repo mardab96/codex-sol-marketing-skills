@@ -1,13 +1,13 @@
 ---
 name: parallel-marketing-sweep
-description: Orchestrates the marketing pack. Runs the relevant skills across content, tracking, attribution, reporting, ad waste, briefs and budget as parallel subagents on GPT-5.6 Sol, then merges them into one prioritised readout. Use when someone wants a full marketing health check in one pass instead of running each skill by hand.
+description: Orchestrates the marketing pack. Routes relevant work across content, tracking, attribution, reporting, ad waste, briefs and budget, requests parallel subagents where the available Codex client supports them, then merges one prioritised readout. Use when someone wants a full marketing health check in one pass instead of running each skill by hand.
 ---
 
 # Parallel Marketing Sweep
 
 Use the shared quality bar in `../references/output-standard.md` and `../references/skill-design-principles.md` when those files are available.
 
-This skill is the front door to the pack. It takes one broad request and fans it out to the individual skills, one per subagent, then reconciles the results into a single prioritised list. On GPT-5.6 Sol's ultra effort the subagents run in parallel, so a full sweep finishes in roughly the time of the slowest single skill rather than the sum of all of them.
+This skill is the front door to the pack. It takes one broad request and fans it out to the individual skills, then reconciles the results into a single prioritised list. It requests one independent subagent per matched skill when the available Codex client supports that workflow. Parallel work can reduce elapsed time for independent tasks and uses more tokens; it does not guarantee a fixed duration.
 
 ## Use this skill when
 
@@ -21,19 +21,24 @@ Do not use this skill for a single job. If the user only wants one thing (just t
 
 - whatever data the user has, grouped loosely: content ask, tracking export, channel spend/revenue table, month's numbers, ad export, a goal, current budget split.
 - which outcomes they care about most right now, if they want the sweep weighted.
-- If a skill's data is missing, that skill is skipped, not faked. The sweep runs only the skills whose inputs were actually provided and lists the rest as "not run: missing data".
+- If no usable evidence for a skill was provided, skip it and list it as "not
+  run: missing data". If the owning skill explicitly permits a partial,
+  assumption-marked read from the evidence provided, run that limited read and
+  carry its lower confidence into the merge.
 
 ## Analysis workflow
 
 1. Read the inputs and route each one to the skill that owns it.
-2. Dispatch the matched skills as parallel subagents (one skill per subagent on Sol ultra).
-3. Wait for all subagents, then collect each skill's output and its confidence.
+2. Request one independent subagent per matched skill when the available Codex client supports subagent workflows. Otherwise run the matched skills in a stated sequence.
+3. Wait for all requested subagent results, then collect each skill's output and its confidence.
 4. Reconcile across skills: if two findings interact (dirty tracking undermines the attribution read), say so and let the more upstream skill set the confidence.
 5. Merge into one ranked action list by impact and confidence, and state clearly which skills were skipped for missing data.
 
 ## Decision rules
 
-- Never run a skill without its data; skip and label it, do not guess to fill the sweep.
+- Never run a skill with no usable evidence; skip and label it. When an owning
+  skill explicitly permits a partial, assumption-marked read, do not invent the
+  missing inputs and carry its lower confidence through the sweep.
 - When tracking is flagged as dirty, downgrade the confidence of any skill that depends on that data (attribution, budget, leak finder).
 - Rank the merged list by money or decision at stake, not by which skill produced it.
 - The sweep reports; it does not act. Every recommendation still stops at an approval step.
@@ -54,7 +59,8 @@ Assistant should: route the GTM export to Tracking Signal Health Check, the chan
 
 ## Guardrails
 
-- Do not run or invent outputs for skills whose data is missing.
+- Do not run or invent outputs for skills with no usable evidence. A partial
+  read is allowed only where the owning skill explicitly permits it.
 - Do not merge findings into false certainty; carry each skill's confidence through.
 - Do not change anything live; the sweep is diagnosis and recommendation only.
 - Keep the merged list short enough to act on; rank ruthlessly rather than listing everything.

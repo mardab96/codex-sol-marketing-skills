@@ -38,6 +38,10 @@ Do not use this skill to invent results. It writes up the numbers the user provi
 - Never round a miss into a win; state it plainly with the cause.
 - Include a table or chart only if it changes what the reader decides.
 - If a number is missing, show the gap rather than filling it.
+- Show a data cut-off date. Conversions and qualified leads from the last weeks are still filling in, so mark those columns as immature and do not compare them with a full month.
+- A miss is stated as a miss, with the cause and the source of the cause. A cause from a note is labeled as such.
+- Quote deltas with units, for example "-12.7% vs target" or "+$3.50 vs target CPL".
+- Never fill a missing number. Show the gap.
 
 ## Output format
 
@@ -53,9 +57,16 @@ End with `Missing data:` any metric that would change the verdict.
 
 ## Practical example
 
-User: "Here are the month's numbers vs target and the channel split. Write the board report. Keep it tight."
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: lead with the verdict, table the KPIs with deltas, name wins and misses with their causes, give a next-month plan, and flag any missing metric.
+Input: goals 300 leads, CPL at or below $45, 40 SQLs. Actual 262 leads on $12,700, 27 SQLs so far. Cut-off 9 Oct. Meta was paused 9 days for a creative review (from the user's notes).
+
+- Verdict: missed volume and cost. Leads 262 vs 300 (-12.7%). CPL $48.5 vs $45 (+$3.50). Cause per notes: Meta paused 9 days.
+- KPIs vs target: SQLs 27 vs 40, but leads from the last 3 weeks have not matured, so this is a floor, not the result.
+- Wins: Search CPL held under target. Misses: Meta gap, no creative backup ready.
+- Next month: restart Meta with two creatives ready, and report SQLs again with a 60-day cut-off for mature leads.
+
+Missing data: SQL definition and the last 3 weeks of lead outcomes.
 
 ## Guardrails
 

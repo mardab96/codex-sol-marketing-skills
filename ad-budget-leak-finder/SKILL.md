@@ -18,7 +18,7 @@ Do not use this skill without an export. It reads the data provided; it does not
 ## Required input
 
 - a campaign, ad group, search-term or placement export with spend and, ideally, conversions and value.
-- the conversion goal and an acceptable CPA or ROAS target.
+- the conversion goal and an acceptable CPA target.
 - the time window and whether the account has enough conversion volume to judge.
 - notes on match types, audiences or placements if relevant.
 - If conversion data is missing, continue with a clearly marked assumption and judge on spend and intent only.
@@ -35,8 +35,13 @@ Do not use this skill without an export. It reads the data provided; it does not
 
 - Zero-conversion spend below the volume threshold is "watch", not "cut"; do not kill a term that has not had a fair chance.
 - Rank by money at stake, not by row count.
-- Any CPA or ROAS threshold used is a starting heuristic unless the user supplied the target; say so.
+- Any CPA threshold used is a starting heuristic unless the user supplied the
+  target; say so.
 - Do not recommend pausing without stating what is lost if the row was actually working.
+- Volume threshold: a zero-conversion row becomes `cut` or `negate` only when its spend is at least 2x the target CPA and its conversion window has closed [heuristic]. Below that it is `watch`. This is the one home for this threshold. Other skills in this pack cite it.
+- No target CPA supplied: ask for it. Do not invent one.
+- Ignore days still inside the conversion delay. Recent spend has not had its chance to convert.
+- Rows with conversions are not leaks. A row with CPA above 2x target and some conversions is `watch` with a deep-dive note.
 
 ## Output format
 
@@ -53,9 +58,18 @@ End with:
 
 ## Practical example
 
-User: "Here is the last 30 days of search terms with spend and conversions. Target CPA is 50. Where am I bleeding?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: flag high-spend zero-conversion terms above the volume threshold, separate the early terms, and hand back a prioritised negate/cut list ranked by money at stake.
+Input: 30 days of search terms, target CPA $50, so the floor is $100 (2x). Conversion window 14 days.
+
+| Item | Spend | Return | Verdict | Action | Money at stake |
+|---|---|---|---|---|---|
+| free crm template | $140 | 0 conversions, window closed | negate | exact negative, after approval | $140 |
+| crm demo pricing | $85 | 0 conversions | watch | under the $100 floor | $85 |
+| crm for law firms | $160 | 0 conversions, last click 5 days ago | watch | window still open | $160 |
+| crm software | $900 | 8 conversions, CPA $113 | watch | has conversions, route to a deep-dive | n/a |
+
+Top 3 cuts: only one is safe now, "free crm template". Watch, do not cut yet: three rows. Missing data: conversion value, to rank by money rather than CPA.
 
 ## Guardrails
 

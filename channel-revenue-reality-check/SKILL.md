@@ -25,7 +25,8 @@ Do not use this skill without real numbers. It reads the data the user provides;
 
 ## Analysis workflow
 
-1. Normalize the table: blended CAC, ROAS and revenue share per channel for the same window.
+1. Normalize the table: CAC, platform-claimed ROAS and platform-claimed revenue
+   share per channel for the same window.
 2. Compare platform-claimed conversions against backend/CRM totals and flag double-counting across channels.
 3. Separate channels that likely create demand from channels that likely harvest existing demand.
 4. Identify where the attribution model is over- or under-crediting a channel.
@@ -37,10 +38,14 @@ Do not use this skill without real numbers. It reads the data the user provides;
 - If platform conversions exceed what backend revenue can support, trust the backend.
 - Never recommend scaling or cutting on a single-window read without flagging the confidence.
 - Any incrementality claim without a test is a hypothesis; label it so.
+- Compare platform-claimed revenue with backend revenue for the same matured window. A platform total more than 25% above backend means double counting or attribution overlap: trust the backend [heuristic].
+- One window is a hint, not a read. Prefer two non-overlapping windows that agree before recommending a cut or a scale.
+- Blended ROAS (backend revenue over total spend) is the safe number. Channel-level revenue splits from platforms are claims.
+- Incrementality needs a holdout or geo test. Without one, say `hypothesis`.
 
 ## Output format
 
-| Channel | Spend | Blended ROAS | Revenue share | Attribution risk | Read |
+| Channel | Spend | Platform ROAS | Revenue share (platform claims) | Attribution risk | Read |
 |---|---|---|---|---|---|
 
 End with:
@@ -51,9 +56,16 @@ End with:
 
 ## Practical example
 
-User: "Here is last month by channel: spend, conversions, revenue. Meta and Google both claim the sale. Where is the money really coming from?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: blend the numbers, flag the double-count, separate demand creation from harvesting, and recommend the safest reallocation with its confidence stated.
+Input: one matured month. Search spend $10,000, platform revenue $42,000. Meta spend $6,000, platform revenue $20,000. Backend revenue $48,000.
+
+| Channel | Spend | Platform ROAS | Revenue share (platform claims) | Attribution risk | Read |
+|---|---|---|---|---|---|
+| Search | $10,000 | 4.2 | 68% | harvests demand that brand and Meta may create | claim, not proof |
+| Meta | $6,000 | 3.3 | 32% | view-through overlap with Search | claim, not proof |
+
+Platforms claim $62,000, backend shows $48,000, a gap of 29% (14,000 of 48,000), above the 25% line. Blended ROAS on backend revenue: $48,000 over $16,000 = 3.0. Safest move: no reallocation on platform ROAS. Verify before acting: a backend revenue split by first-touch source, then a Meta holdout. Missing data: second month for a repeat read.
 
 ## Guardrails
 

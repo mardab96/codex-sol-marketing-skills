@@ -37,11 +37,15 @@ Do not use this skill without performance data. It reasons from the numbers prov
 - Every projected effect is a scenario, not a promise; label the confidence.
 - Respect the stated constraints; a scenario that breaks a contract is invalid.
 - If tracking is unverified, cap the confidence and say the split should be revisited after a check.
+- Cap each move at 20% of the source channel's budget per period [heuristic]. A bigger move is a separate approval ask with a reason.
+- Base marginal trends on matured days only. Leave out the last 7 days, or the conversion delay if longer [heuristic].
+- Show the arithmetic of each scenario: dollars out, dollars in, expected effect as a range with its assumption.
+- Low-confidence tracking for a channel caps that channel's move at the cap and flags a recheck after a tracking check.
 
 ## Output format
 
-| Channel | Current | Proposed | Move | Rationale | Confidence |
-|---|---|---|---|---|---|
+| Channel | Current | Proposed | Move | Expected effect (range and assumption) | Rationale | Confidence |
+|---|---|---|---|---|---|---|
 
 Use one table per scenario, or a scenario column.
 
@@ -54,9 +58,17 @@ End with:
 
 ## Practical example
 
-User: "Here is this quarter's split and each channel's ROAS. Goal next quarter is efficiency without losing volume. What do I move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: baseline each channel, flag saturation, build efficiency/balanced/growth scenarios with stated assumptions, and recommend one with a leading indicator to watch.
+Input: monthly budgets and matured ROAS. Search $10,000 at 4.2 (marginal ROAS last 4 weeks 3.1). Meta $6,000 at 2.8. YouTube $2,000 at 1.5, tracking unverified. Total stays $18,000. Cap per move: 20% of the source channel.
+
+| Channel | Current | Proposed (balanced) | Move | Expected effect (range and assumption) | Rationale | Confidence |
+|---|---|---|---|---|---|---|
+| Search | $10,000 | $10,200 | +$200 | marginal ROAS 2.8–3.1 if the recent decline continues | marginal ROAS 3.1 is falling, small step | medium |
+| Meta | $6,000 | $6,200 | +$200 | ROAS 2.5–2.8 if a small step holds | room to scale at 2.8 | medium |
+| YouTube | $2,000 | $1,600 | -$400 | no return forecast: tracking is unverified | 20% of $2,000, the cap | low |
+
+Efficiency scenario: all $400 to Search, with marginal ROAS assumed at 2.8–3.1. Balanced is recommended because Search shows saturation. Assumption: Meta ROAS holds at 2.5–2.8 after a small step. Watch after the move: Meta marginal ROAS over 2 matured weeks. Missing data: YouTube tracking check.
 
 ## Guardrails
 

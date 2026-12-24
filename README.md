@@ -1,12 +1,12 @@
-# 7 Marketing Skills for GPT-5.6 Sol
+# 7 Marketing Skills for Codex
 
 Full guide: [7 Marketing Skills for GPT-5.6 Sol](https://adlume.co/blog/marketing-skills-gpt-56-sol/) on the AdLume blog.
 
-GPT-5.6 Sol shipped with a skills system and agents that run in parallel. This is a pack of marketing skills built for it, plus one orchestrator that runs them together.
+This pack uses the open Agent Skills standard that Codex supports. It contains seven focused marketing skills and one orchestrator.
 
-Seven skills for the work that eats a marketing week: content, tracking, attribution, reporting, ad waste, campaign briefs and budget. An eighth skill fans them out as parallel subagents on Sol and merges the results into one ranked readout.
+Seven skills cover the work that eats a marketing week: content, tracking, attribution, reporting, ad waste, campaign briefs and budget. An eighth skill routes a broad request to the relevant skills and merges the results into one ranked readout.
 
-Each skill is a self-contained `SKILL.md` following the Agent Skills standard, so it also runs in any other Agent Skills tool. Every skill is data-first and human-in-the-loop: it reads what you give it, tells you when data is missing, stops at an approval-ready recommendation, and never touches your accounts.
+Each skill is a self-contained `SKILL.md` following the Agent Skills standard, so it also runs in any other compatible tool. Every skill is data-first and human-in-the-loop: it reads what you give it, tells you when data is missing, stops at an approval-ready recommendation, and never touches your accounts.
 
 ## What is inside
 
@@ -19,9 +19,9 @@ Each skill is a self-contained `SKILL.md` following the Agent Skills standard, s
 | 5 | Ad Budget Leak Finder | `ad-budget-leak-finder` | Finds the spend that returns nothing in a campaign or search-term export. |
 | 6 | Goal Into A Campaign Brief | `goal-to-campaign-brief` | Turns a goal and constraints into an execution-ready campaign brief. |
 | 7 | Where To Move Next Quarter's Budget | `budget-reallocation-planner` | Builds defensible reallocation scenarios with every assumption stated. |
-| + | Parallel Marketing Sweep | `parallel-marketing-sweep` | Runs the relevant skills as parallel subagents on Sol and merges one ranked readout. |
+| + | Parallel Marketing Sweep | `parallel-marketing-sweep` | Routes relevant work to parallel subagents when the Codex client runs a requested subagent workflow, then merges one ranked readout. |
 
-## Install for Codex (GPT-5.6 Sol)
+## Install for Codex
 
 Skills live in `~/.agents/skills` for personal use, or in `.agents/skills` at the root of a repo for project use.
 
@@ -36,13 +36,13 @@ cp -r ad-budget-leak-finder budget-reallocation-planner channel-revenue-reality-
 # and the shared references/ folder the skills read.
 ```
 
-Open Codex. Describe the job in normal language and Codex selects the matching skill. `AGENTS.md` in this repo carries the durable guidance for how the pack behaves.
+Open Codex and name the skill you want with a `$`, for example `$ad-budget-leak-finder`, then describe the job. Since Codex CLI 0.176.0 the starting list shows skill names but not descriptions ([OpenAI docs](https://learn.chatgpt.com/docs/build-skills)), so a plain request can miss the right skill. `AGENTS.md` in this repo carries the durable guidance for how the pack behaves.
 
-For a full pass, ask for a marketing sweep and `parallel-marketing-sweep` takes over: on Sol's ultra effort it dispatches the matched skills as parallel subagents and returns one reconciled readout.
+For a full pass, type `$parallel-marketing-sweep`. It requests one independent subagent per matched skill, then returns one reconciled readout. Codex runs that workflow only when the client and account support subagents. Parallel work can reduce elapsed time for independent tasks and uses more tokens; it does not guarantee a fixed duration.
 
 ## Also works elsewhere
 
-These are plain `SKILL.md` files on the Agent Skills standard. They run in any tool that reads that standard; paste a `SKILL.md` into context if your environment does not auto-discover skills.
+These are plain `SKILL.md` files on the Agent Skills standard. They run in any tool that reads that standard; paste a `SKILL.md` into context if your environment does not auto-discover skills. A skill that cites a file under `references/` or `scripts/` works best installed as a folder, so those files resolve; if you paste only the `SKILL.md`, paste the cited file too.
 
 ## How to use
 
@@ -54,7 +54,7 @@ Which Channels Actually Drive Revenue blends the numbers, flags the double-count
 
 > "Here is our GTM export, the channel table, and the raw numbers for the board report. Give me the full picture before Monday."
 
-Parallel Marketing Sweep routes each input to its skill, runs them in parallel on Sol, and returns one ranked list, noting which skills it could not run for missing data.
+When the available Codex client runs the requested subagent workflow, Parallel Marketing Sweep routes each input to its skill, merges the returned evidence and notes which skills it could not run for missing data.
 
 ## What these skills will not do
 

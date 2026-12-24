@@ -38,6 +38,10 @@ Do not use this skill for final creative or for executing the campaign; it produ
 - Channel choice follows the audience and the funnel stage, not habit.
 - Every assumption the brief rests on is stated so the manager can veto it.
 - If the budget cannot plausibly hit the goal, say so rather than writing a brief that cannot work.
+- Do the feasibility arithmetic in the brief: goal divided by assumed conversion rate gives volume, volume times assumed cost gives budget. Mark every rate and cost as an assumption the manager can veto.
+- If the stated budget cannot hit the goal, say so first and give the three honest options: smaller goal, bigger budget, better conversion.
+- One objective, one core message. Secondary goals are labeled secondary.
+- Leading indicators come with a check date. Lagging ones come with a cohort date, because they mature later.
 
 ## Output format
 
@@ -55,9 +59,18 @@ End with `Assumptions to confirm:` the calls the manager should check.
 
 ## Practical example
 
-User: "Goal: 100 demo requests in 6 weeks, budget 8k, channels LinkedIn and email, audience marketing managers, offer a free audit."
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: turn it into a measurable objective, set the channel roles, draft the offer and messages, propose a budget split and measurement plan, and list the assumptions to confirm.
+Input: goal "60 demos in 90 days". Budget $15,000. No history supplied.
+
+Feasibility, all assumptions: lead-to-demo 10% (assumption), cost per lead $40 (assumption). 60 demos need 600 leads, which costs $24,000. $15,000 buys about 375 leads, so about 37 demos.
+
+- Objective: 37 demos in 90 days at $15,000 on stated assumptions, or 60 demos at about $24,000.
+- Audience and core message: B2B ops leads, one message: replace spreadsheet reporting.
+- Channel mix: Search for intent, one paid social channel for reach, each with a role.
+- Budget split and measurement: leading indicator is cost per lead at 14 days. Lagging is demos at 90 days, read by cohort date.
+
+Assumptions to confirm: the 10% and the $40. If wrong, the whole plan moves.
 
 ## Guardrails
 
